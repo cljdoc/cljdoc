@@ -27,7 +27,7 @@
 
   Read https://security.stackexchange.com/questions/143114 for details."
   (proxy [JschConfigSessionFactory] []
-    (configure [host ^Session session]
+    (configure [_host ^Session session]
       (.setConfig session  "StrictHostKeyChecking" "no"))
     ;; This could be used to specify keys explicitly
     #_(createDefaultJSch [fs]
