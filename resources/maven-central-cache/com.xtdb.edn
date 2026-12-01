@@ -1,13 +1,14 @@
 {:etag nil,
- :last-modified "Wed, 21 Oct 2026 15:35:31 GMT",
+ :last-modified "Thu, 26 Nov 2026 16:53:41 GMT",
  :artifacts
- [{:etag "W/\"4f6589baad790ce4c26644f2c8cee7a0\"",
-   :last-modified "Wed, 21 Oct 2026 15:28:18 GMT",
+ [{:etag "W/\"e0588c50fe2b443c7d587409b92de82d\"",
+   :last-modified "Thu, 26 Nov 2026 16:43:43 GMT",
    :artifact-id "xtdb-api",
    :group-id "com.xtdb",
    :origin :maven-central,
    :versions
-   ["2.2.0"
+   ["2.2.1"
+    "2.2.0"
     "2.2.0-rc2"
     "2.2.0-rc1"
     "2.2.0-rc0"

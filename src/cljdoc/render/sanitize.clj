@@ -75,7 +75,7 @@
   ^HtmlPolicyBuilder$AttributeBuilder [^HtmlPolicyBuilder$AttributeBuilder builder & expected-values]
   (-> builder
       (.matching (proxy [AttributePolicy] []
-                   (apply [tag-name attribute-name value]
+                   (apply [_tag-name _attribute-name value]
                      (when (some (fn [test-value]
                                    (if (string? test-value)
                                      (= test-value value)
@@ -104,7 +104,7 @@
     (-> policy
         (allow-attributes "class")
         (.matching (proxy [AttributePolicy] []
-                     (apply [tag-name attribute-name value]
+                     (apply [_tag-name _attribute-name value]
                        (let [cur-classes (string/split value #" +")
                              matching-combo (reduce (fn [_acc class-combo]
                                                       (let [marker-class (first class-combo)]

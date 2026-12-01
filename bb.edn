@@ -5,11 +5,11 @@
         dev.weavejester/cljfmt {:mvn/version "0.16.6"}
         etaoin/etaoin {:mvn/version "1.1.43"}
         io.github.borkdude/unused-deps {:git/sha "c6673b5549d02fa131d21b61695e283b18124b59"}
-        org.clj-commons/pretty {:mvn/version "3.10.0"}
+        org.clj-commons/pretty {:mvn/version "3.11.1"}
         org.babashka/esbuild {:mvn/version "0.1.1"}
-        ;; reference as a git dep so that esbuild can easily find squint assets
-        io.github.squint-cljs/squint {:git/tag "v0.16.214" :git/sha "69222b4"}
-        com.github.liquidz/antq {:git/sha "dffeee815f7687a3e0e216929ed01f0d752ec0a4"}}
+        ;; reference as a git dep so that esbuild can easily find squint assets on the file system (as opposed to in a jar file)
+        io.github.squint-cljs/squint {:git/tag "v0.16.215" :git/sha "7e0186a"}
+        com.github.liquidz/antq {:git/sha "5a84840c0cdcdd6bc8fd35a36529af4becfceb71"}}
  :pods {org.babashka/fswatcher {:version "0.0.7"}}
  :tasks
  {;; setup
