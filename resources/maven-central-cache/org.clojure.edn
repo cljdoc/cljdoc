@@ -1,5 +1,5 @@
 {:etag nil,
- :last-modified "Thu, 19 Nov 2026 02:26:03 GMT",
+ :last-modified "Fri, 04 Dec 2026 21:51:25 GMT",
  :artifacts
  [{:etag "W/\"c12d7ad3d6f9561cd9547d9cb2d7e88e\"",
    :last-modified "Tue, 30 Dec 2025 18:45:22 GMT",
@@ -39,13 +39,14 @@
     "0.1.9"
     "0.1.8"],
    :description "Dummy project for build and deployment testing"}
-  {:etag "W/\"2a5083bc3820b8c27429b29f1c6ef47a\"",
-   :last-modified "Wed, 18 Nov 2026 21:53:03 GMT",
+  {:etag "W/\"32b6bbbe7ff6f1114956f8311a52baed\"",
+   :last-modified "Fri, 04 Dec 2026 21:46:48 GMT",
    :artifact-id "clojure",
    :group-id "org.clojure",
    :origin :maven-central,
    :versions
-   ["1.13.0-alpha11"
+   ["1.13.0-alpha12"
+    "1.13.0-alpha11"
     "1.13.0-alpha10"
     "1.13.0-alpha9"
     "1.13.0-alpha8"
@@ -56,6 +57,7 @@
     "1.13.0-alpha3"
     "1.13.0-alpha2"
     "1.13.0-alpha1"
+    "1.12.8"
     "1.12.7"
     "1.12.6"
     "1.12.6-alpha1"
@@ -2028,13 +2030,14 @@
     "0.2.0"
     "0.1.0"],
    :description "Command-line processing tools for Clojure."}
-  {:etag "W/\"a0cb60e7d4f785ad5b680e6fb840fa74\"",
-   :last-modified "Thu, 19 Nov 2026 01:17:48 GMT",
+  {:etag "W/\"62d21969a3742871005b2a808a94359c\"",
+   :last-modified "Thu, 03 Dec 2026 16:22:47 GMT",
    :artifact-id "tools.deps",
    :group-id "org.clojure",
    :origin :maven-central,
    :versions
-   ["0.32.1650"
+   ["0.33.1655"
+    "0.32.1650"
     "0.31.1646"
     "0.31.1642"
     "0.31.1638"
@@ -2276,13 +2279,14 @@
     "0.1.35"
     "0.1.29"
     "0.1.14"]}
-  {:etag "W/\"d8e59a6c9e06517f2780c478417d5b82\"",
-   :last-modified "Thu, 19 Nov 2026 02:19:33 GMT",
+  {:etag "W/\"4721425c4465590b7980823210128aed\"",
+   :last-modified "Thu, 03 Dec 2026 16:44:02 GMT",
    :artifact-id "tools.deps.cli",
    :group-id "org.clojure",
    :origin :maven-central,
    :versions
-   ["0.32.167"
+   ["0.33.172"
+    "0.32.167"
     "0.31.162"
     "0.31.158"
     "0.30.153"
@@ -2327,13 +2331,14 @@
    :group-id "org.clojure",
    :origin :maven-central,
    :versions ["0.1.3" "0.1.2"]}
-  {:etag "W/\"54cee1b2669778fc47fce2aeeffa894b\"",
-   :last-modified "Thu, 19 Nov 2026 00:08:50 GMT",
+  {:etag "W/\"1348d8f1d020065f4947ef76d957b8bc\"",
+   :last-modified "Wed, 02 Dec 2026 21:55:50 GMT",
    :artifact-id "tools.deps.edn",
    :group-id "org.clojure",
    :origin :maven-central,
    :versions
-   ["0.10.63"
+   ["0.11.67"
+    "0.10.63"
     "0.9.57"
     "0.9.53"
     "0.9.48"
