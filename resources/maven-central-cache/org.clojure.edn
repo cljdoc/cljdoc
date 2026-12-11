@@ -1,5 +1,5 @@
 {:etag nil,
- :last-modified "Fri, 04 Dec 2026 21:51:25 GMT",
+ :last-modified "Mon, 07 Dec 2026 17:50:28 GMT",
  :artifacts
  [{:etag "W/\"c12d7ad3d6f9561cd9547d9cb2d7e88e\"",
    :last-modified "Tue, 30 Dec 2025 18:45:22 GMT",
@@ -1867,13 +1867,14 @@
     "0.1.1"
     "0.1.0"],
    :description "Generative test runner for Clojure."}
-  {:etag "W/\"0c05b67164d05bcfeba645f4f57e2b44\"",
-   :last-modified "Sun, 15 Feb 2026 19:17:14 GMT",
+  {:etag "W/\"693e4dcc63fcc9c2d88993ee83bf3fe1\"",
+   :last-modified "Mon, 07 Dec 2026 17:24:49 GMT",
    :artifact-id "tools.analyzer",
    :group-id "org.clojure",
    :origin :maven-central,
    :versions
-   ["1.2.2"
+   ["1.2.3"
+    "1.2.2"
     "1.2.1"
     "1.2.0"
     "1.1.1"
@@ -1929,13 +1930,14 @@
     "0.1.0-alpha2"
     "0.1.0-alpha1"],
    :description "Provides js-specific passes for tools.analyzer"}
-  {:etag "W/\"fdc5b3f2032a73c9dd2e858042a22aec\"",
-   :last-modified "Thu, 05 Mar 2026 12:25:08 GMT",
+  {:etag "W/\"3bacf8d22aa4872b07e53708324b509e\"",
+   :last-modified "Mon, 07 Dec 2026 17:47:36 GMT",
    :artifact-id "tools.analyzer.jvm",
    :group-id "org.clojure",
    :origin :maven-central,
    :versions
-   ["1.4.0-beta1"
+   ["1.4.0-beta2"
+    "1.4.0-beta1"
     "1.3.4"
     "1.3.3"
     "1.3.2"
