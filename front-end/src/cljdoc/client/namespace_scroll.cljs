@@ -2,50 +2,17 @@
   "Support for scrolling through namespace"
   (:require [cljdoc.client.dom :as dom]
             [cljdoc.client.library :as lib]
-            [cljdoc.client.page :as page]))
+            [cljdoc.client.page :as page]
+            [cljdoc.client.scroll-indicator :as scroll-indicator]))
 
 (defn- init-scroll-indicator []
   (let [def-detail-scroll-view (dom/query ".js--main-scroll-view")
-        def-nav-scroll-view (dom/query ".js--namespace-contents-scroll-view")
-        def-detail-blocks (dom/query-all ".def-block" def-detail-scroll-view)
-        def-nav-items (dom/query-all ".def-item" def-nav-scroll-view)
-        is-elem-visible? (fn [container el]
-                           (let [{:keys [y height]} (.getBoundingClientRect el)
-                                 etop y
-                                 ebottom (+ etop height)
-                                 cbottom (.-innerHeight js/window)
-                                 ctop (- cbottom (.-clientHeight container))]
-                             (and (<= etop cbottom) (>= ebottom ctop))))
-        draw-scroll-indicator (fn []
-                                (loop [ndx (count def-detail-blocks)
-                                       in-indicator-block false
-                                       indicator-block-found false]
-                                  (let [ndx (dec ndx)]
-                                    (when (>= ndx 0)
-                                      (let [detail-el (get def-detail-blocks ndx)
-                                            show-indicator? (and def-detail-scroll-view
-                                                                 def-nav-scroll-view
-                                                                 (not indicator-block-found)
-                                                                 (is-elem-visible? def-detail-scroll-view detail-el))
-                                            nav-item-el (get def-nav-items ndx)]
-                                        (if-not show-indicator?
-                                          (dom/remove-class nav-item-el "scroll-indicator")
-                                          (do
-                                            (dom/add-class nav-item-el "scroll-indicator")
-                                            (cond
-                                              (zero? ndx)
-                                              (set! def-nav-scroll-view.scrollTop 1)
-
-                                              (not (is-elem-visible? def-nav-scroll-view nav-item-el))
-                                              (.scrollIntoView nav-item-el))))
-                                        (recur ndx
-                                               show-indicator?
-                                               (or indicator-block-found
-                                                   (and (not show-indicator?) in-indicator-block))))))))]
-    (when def-detail-scroll-view
-      (.addEventListener def-detail-scroll-view "scroll" draw-scroll-indicator))
-
-    (draw-scroll-indicator)))
+        def-nav-scroll-view (dom/query ".js--namespace-contents-scroll-view")]
+    (scroll-indicator/init
+     {:content-scroll-view def-detail-scroll-view
+      :nav-scroll-view def-nav-scroll-view
+      :content-blocks (dom/query-all ".def-block" def-detail-scroll-view)
+      :nav-items (dom/query-all ".def-item" def-nav-scroll-view)})))
 
 (defn- is-element-out-of-view
   "Returns true if `elem` is out of view but can, in theory, be scrolled down to."

@@ -35,7 +35,7 @@
   [:div.pb4
    [:ul.list.pl0
     (for [{:keys [level text id]} headings]
-      [:li
+      [:li.toc-item
        [:a.link.dim.blue.dib.pa1.pl0
         {:href  (str "#" id)
          :style {:margin-left (str (* (- level 2) 14) "px")}}
