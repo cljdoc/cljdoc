@@ -20,10 +20,12 @@
                                 (let [id (let [anchor-id (.attr anchor "id")]
                                            (if (string/blank? anchor-id)
                                              (.attr el "id")
-                                             anchor-id))]
-                                  (when-not (string/blank? id)
+                                             anchor-id))
+                                      txt (.text anchor)]
+                                  (when-not (or (string/blank? id)
+                                                (empty? txt))
                                     {:level (heading-level el)
-                                     :text  (.text anchor)
+                                     :text  txt
                                      :id    id})))))
                       vec)]
     headings))
