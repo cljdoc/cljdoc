@@ -247,16 +247,16 @@
       [:span.f6 (scm/fs-uri scm-url)]
 
       :else
-      [:a.f6.link.blue {:href (links/github-url :userguide/scm-faq)} "SCM info missing"])
-    ;; Top bar button to restore a hidden secondary (vars / On This Page) sidebar.
-    ;; Only shown while a desktop visitor chose to hide the sidebar.
-    [:button.bn.bg-transparent.outline-0.pointer.dim.gray.f6.ml3.pa0.v-mid.dn.dib-ns
-     {:id "cljdoc-js--secondary-sidebar-restore"
-      :style "display: none;"
-      :title "Show secondary sidebar"}
-     [:svg {:width "14" :height "14" :viewBox "0 0 20 20" :fill "currentColor" :aria-hidden "true"}
-      [:rect {:x 14 :y 4 :width 5 :height 12}]
-      [:rect {:x 1 :y 4 :width 11 :height 12 :opacity "0.4"}]]]]])
+      [:a.f6.link.blue {:href (links/github-url :userguide/scm-faq)} "SCM info missing"])]
+   ;; Top bar button to restore a hidden secondary (vars / On This Page) sidebar.
+   ;; Only shown while a desktop visitor chose to hide the sidebar.
+   [:button.bn.bg-transparent.outline-0.pointer.dim.gray.f6.ml3.pa0.v-mid.dn.flex-ns.items-center
+    {:id "cljdoc-js--secondary-sidebar-restore"
+     :style "display: none;"
+     :title "Show secondary sidebar"}
+    [:svg {:width "14" :height "14" :viewBox "0 0 20 20" :fill "currentColor" :aria-hidden "true"}
+     [:rect {:x 14 :y 4 :width 5 :height 12}]
+     [:rect {:x 1 :y 4 :width 11 :height 12 :opacity "0.4"}]]]])
 
 (def secondary-sidebar-controls
   "Buttons controlling the placement of the secondary sidebar (vars/toc)."
