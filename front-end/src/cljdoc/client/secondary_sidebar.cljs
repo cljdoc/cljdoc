@@ -50,7 +50,7 @@
 
   ;; Show/Hide the restore button on the top bar
   (when-let [btn (dom/query "#cljdoc-js--secondary-sidebar-restore")]
-    (set! (.-display (.-style btn)) (if-not hidden "" "none"))))
+    (set! (.-display (.-style btn)) (if hidden "" "none"))))
 
 (defn- update-preference!
   "Persist `preference` and apply it."
