@@ -14,7 +14,7 @@
   (:require [cljdoc.client.dom :as dom]))
 
 (def ^:private storage-key "secondary_sidebar")
-(def ^:private placements #{"left" "right"})
+(def ^:private valid-placements #{"left" "right"})
 
 (defn read-user-preference
   "Return {:placement \"left\"|\"right\", :hidden bool}, with defaults for
@@ -23,7 +23,7 @@
   (let [stored (try (.parse js/JSON (or (.getItem js/localStorage storage-key) "null"))
                     (catch :default _ nil))
         placement (when stored (:placement stored))]
-    {:placement (if (contains? placements placement) placement "left")
+    {:placement (if (contains? valid-placements placement) placement "left")
      :hidden    (boolean (when stored (:hidden stored)))}))
 
 (defn write-user-preference!
@@ -31,11 +31,10 @@
   (.setItem js/localStorage storage-key
             (.stringify js/JSON {:placement placement :hidden hidden})))
 
-(defn- apply!
-  "Position the secondary sidebar via flexbox order, the main sidebar is
-  always leftmost. Hidden is applied via inline display (an empty string
-  falls back to the responsive classes of the container)."
+(defn- apply-user-preference!
   [{:keys [placement hidden]}]
+
+  ;; Directly order the sidebars and main content via setting flexbox "order"
   (when-let [secondary (dom/query ".js--namespace-contents-scroll-view")]
     (let [main (dom/query ".js--main-sidebar")
           content (dom/query ".js--main-scroll-view")
@@ -43,54 +42,40 @@
       (when main (set! (.-order (.-style main)) "1"))
       (set! (.-order (.-style secondary)) (if secondary-right? "3" "2"))
       (when content (set! (.-order (.-style content)) (if secondary-right? "2" "3")))
-      (set! (.-display (.-style secondary)) (if hidden "none" "")))))
+      (set! (.-display (.-style secondary)) (if hidden "none" ""))))
 
-(defn- update-controls!
-  "Reflect `placement` in the server-rendered controls; the active button is
-  highlighted via cljdoc.css on the data-placement attribute."
-  [placement]
+  ;; Set data-placement so that css highlights currently active control icon
   (when-let [controls (dom/query "#cljdoc-js--secondary-sidebar-controls")]
-    (.setAttribute controls "data-placement" placement)))
+    (.setAttribute controls "data-placement" placement))
 
-(defn- update-restore-button!
-  "The restore button is server-rendered hidden; clear the inline display
-  only while the sidebar is hidden. Its dn dib-ns classes keep it off small
-  screens either way."
-  [hidden]
+  ;; Show/Hide the restore button on the top bar
   (when-let [btn (dom/query "#cljdoc-js--secondary-sidebar-restore")]
-    (set! (.-display (.-style btn)) (if hidden "" "none"))))
+    (set! (.-display (.-style btn)) (if-not hidden "" "none"))))
 
-(defn- refresh-ui!
-  [{:keys [placement hidden]}]
-  (update-controls! placement)
-  (update-restore-button! hidden))
+(defn- update-preference!
+  "Persist `preference` and apply it."
+  [preference]
+  (write-user-preference! preference)
+  (apply-user-preference! preference))
 
-(defn- select!
-  "Persist `pref`, apply it and refresh the controls accordingly."
-  [pref]
-  (write-user-preference! pref)
-  (apply! pref)
-  (refresh-ui! pref))
-
-(defn- wire-controls!
-  "Bind clicks of the server-rendered placement controls to `select!`."
-  [select-fn]
+(defn- bind-control-clicks!
+  "Bind clicks of the server-rendered placement controls to
+  `select-preference-fn`."
+  []
   (when-let [btn (dom/query "#cljdoc-js--secondary-sidebar-pin-left")]
     (.addEventListener btn "click"
-                       (fn [] (select-fn {:placement "left", :hidden false}))))
+                       (fn [] (update-preference! {:placement "left", :hidden false}))))
   (when-let [btn (dom/query "#cljdoc-js--secondary-sidebar-pin-right")]
     (.addEventListener btn "click"
-                       (fn [] (select-fn {:placement "right", :hidden false}))))
+                       (fn [] (update-preference! {:placement "right", :hidden false}))))
   (when-let [hide-btn (dom/query "#cljdoc-js--secondary-sidebar-hide")]
     (.addEventListener hide-btn "click"
-                       (fn [] (select-fn (assoc (read-user-preference) :hidden true)))))
+                       (fn [] (update-preference! (assoc (read-user-preference) :hidden true)))))
   (when-let [restore-btn (dom/query "#cljdoc-js--secondary-sidebar-restore")]
     (.addEventListener restore-btn "click"
-                       (fn [] (select-fn (assoc (read-user-preference) :hidden false))))))
+                       (fn [] (update-preference! (assoc (read-user-preference) :hidden false))))))
 
 (defn init []
   (when (dom/query ".js--namespace-contents-scroll-view")
-    (let [pref (read-user-preference)]
-      (wire-controls! select!)
-      (apply! pref)
-      (refresh-ui! pref))))
+      (bind-control-clicks!)
+      (apply-user-preference! (read-user-preference))))
