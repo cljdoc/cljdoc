@@ -10,6 +10,7 @@
             [cljdoc.client.namespace-scroll :as namespace-scroll]
             [cljdoc.client.project-doc :as project-doc]
             [cljdoc.client.recent-doc-links :as recent-doc-links]
+            [cljdoc.client.secondary-sidebar :as secondary-sidebar]
             [cljdoc.client.single-docset-search :as single-docset-search]
             [cljdoc.client.versions-form :as versions-form]))
 
@@ -18,6 +19,7 @@
 (versions-form/init)
 (docstring-toggler/init)
 (namespace-scroll/init)
+(secondary-sidebar/init)
 (mobile/init)
 (project-doc/init)
 (recent-doc-links/init)

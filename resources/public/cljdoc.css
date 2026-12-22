@@ -906,6 +906,18 @@ table.frame-sides > colgroup + * > :first-child > * {
 }
 
 /*
+ * Secondary sidebar placement controls
+ * (server-rendered, see cljdoc.render.layout/secondary-sidebar-controls;
+ * the active placement is set via the data-placement attribute by
+ * cljdoc.client.secondary-sidebar)
+ */
+
+#cljdoc-js--secondary-sidebar-controls[data-placement="left"] button[data-placement="left"],
+#cljdoc-js--secondary-sidebar-controls[data-placement="right"] button[data-placement="right"] {
+  color: #357edb;
+}
+
+/*
  * Highlight.js syntax highlighting
  *
  * original source: https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@9.12.0/build/styles/github-gist.min.css

@@ -233,6 +233,9 @@
                             :target-dir "target/js-test-out"
                             :js-dir "target/js-test-compiled"
                             :test-dir "front-end/test"
+                            ;; keep test output out of resources-compiled, generating the
+                            ;; resource map there would clobber the production manifest.edn
+                            :manifest-out-dir "target/js-test-out"
                             :platform :node
                             :js-out-ext "cjs" ;; so that node can run resulting bundle
                             :js-entry-point "cljdoc.client.test-runner.jsx"))]

@@ -247,7 +247,42 @@
       [:span.f6 (scm/fs-uri scm-url)]
 
       :else
-      [:a.f6.link.blue {:href (links/github-url :userguide/scm-faq)} "SCM info missing"])]])
+      [:a.f6.link.blue {:href (links/github-url :userguide/scm-faq)} "SCM info missing"])]
+   ;; Top bar button to restore a hidden secondary (vars / On This Page) sidebar.
+   ;; Only shown while a desktop visitor chose to hide the sidebar.
+   [:button.bn.bg-transparent.outline-0.pointer.dim.gray.f6.ml3.pa0.v-mid.dn.flex-ns.items-center
+    {:id "cljdoc-js--secondary-sidebar-restore"
+     :style "display: none;"
+     :title "Show secondary sidebar"}
+    [:svg {:width "14" :height "14" :viewBox "0 0 20 20" :fill "currentColor" :aria-hidden "true"}
+     [:rect {:x 14 :y 4 :width 5 :height 12}]
+     [:rect {:x 1 :y 4 :width 11 :height 12 :opacity "0.4"}]]]])
+
+(def secondary-sidebar-controls
+  "Buttons controlling the placement of the secondary sidebar (vars/toc)."
+  [:div.justify-end.mb2.dn.flex-ns
+   {:id "cljdoc-js--secondary-sidebar-controls"
+    :data-placement "left"}
+   [:button.bn.bg-transparent.outline-0.pa1.pointer.v-mid.gray.hover-blue
+    {:id "cljdoc-js--secondary-sidebar-pin-left"
+     :data-placement "left"
+     :title "Pin to the left of the content"}
+    [:svg {:width "14" :height "14" :viewBox "0 0 20 20" :fill "currentColor" :aria-hidden "true"}
+     [:rect {:x 1 :y 4 :width 5 :height 12}]
+     [:rect {:x 8 :y 4 :width 11 :height 12 :opacity "0.4"}]]]
+   [:button.bn.bg-transparent.outline-0.pa1.pointer.v-mid.gray.hover-blue
+    {:id "cljdoc-js--secondary-sidebar-pin-right"
+     :data-placement "right"
+     :title "Pin to the right of the content"}
+    [:svg {:width "14" :height "14" :viewBox "0 0 20 20" :fill "currentColor" :aria-hidden "true"}
+     [:rect {:x 14 :y 4 :width 5 :height 12}]
+     [:rect {:x 1 :y 4 :width 11 :height 12 :opacity "0.4"}]]]
+   [:button.bn.bg-transparent.outline-0.pa1.pointer.v-mid.gray.hover-blue
+    {:id "cljdoc-js--secondary-sidebar-hide"
+     :title "Hide this sidebar"}
+    [:svg {:width "14" :height "14" :viewBox "0 0 20 20" :fill "currentColor" :aria-hidden "true"}
+     [:rect {:x 1 :y 4 :width 18 :height 12 :opacity "0.4"}]
+     [:line {:x1 2 :y1 17 :x2 18 :y2 3 :stroke "currentColor" :stroke-width "2"}]]]])
 
 ;; Responsive Layout -----------------------------------------------------------
 
@@ -309,7 +344,7 @@
   [r-main-container
    [r-top-bar-container
     top-bar
-    [:div#db.dn-ns {:data-id "cljdoc-js--mobile-nav"}]]
+    [:div#cljdoc-js--mobile-nav.dn-ns]]
    mobile-nav-spacer
    [:div.flex.flex-row
     ;; Without min-height: 0 the sidebar and main content area won't
@@ -318,7 +353,8 @@
     {:style {:min-height 0}}
     (into [r-sidebar-container] main-sidebar-contents)
     (when (seq vars-sidebar-contents)
-      (into [r-api-sidebar-container] vars-sidebar-contents))
+      (into [r-api-sidebar-container
+             secondary-sidebar-controls] vars-sidebar-contents))
     ;; (when doc-html doc-nav)
     [r-content-container content]
     (meta-info-dialog)]])
