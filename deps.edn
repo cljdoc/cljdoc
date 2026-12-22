@@ -57,7 +57,7 @@
         ;; misc utils
         org.babashka/cli {:mvn/version "0.12.92"}            ;; command line parsing
         babashka/fs {:mvn/version "0.5.35"}                  ;; file system utilities (a modern version of clj-commons/fs)
-        babashka/process {:mvn/version "0.6.26"}             ;; launch processes
+        babashka/process {:mvn/version "0.6.27"}             ;; launch processes
         cheshire/cheshire {:mvn/version "6.2.1"}             ;; json
         clj-commons/fs {:mvn/version "1.6.312"}              ;; file system utilities
         lambdaisland/uri {:mvn/version "1.19.155"}           ;; URI/URLs
@@ -121,7 +121,7 @@
            {:deps {io.github.clojure/tools.build {:mvn/version "0.10.14"}
                    clj-kondo/clj-kondo {:mvn/version "2026.12.07"}
                    babashka/fs {:mvn/version "0.5.35"}
-                   babashka/process {:mvn/version "0.6.26"}}
+                   babashka/process {:mvn/version "0.6.27"}}
             :ns-default build}
 
            :clj-kondo
