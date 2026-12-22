@@ -114,6 +114,9 @@
            :clerk
            {:extra-deps {io.github.nextjournal/clerk {:mvn/version "0.18.1158"}}}
 
+           :portal
+           {:extra-deps {djblue/portal {:mvn/version "0.69.2"}}}
+
            :build
            {:deps {io.github.clojure/tools.build {:mvn/version "0.10.14"}
                    clj-kondo/clj-kondo {:mvn/version "2026.12.07"}
