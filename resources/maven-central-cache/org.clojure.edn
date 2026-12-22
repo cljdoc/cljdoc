@@ -1,5 +1,5 @@
 {:etag nil,
- :last-modified "Mon, 07 Dec 2026 17:50:28 GMT",
+ :last-modified "Tue, 22 Dec 2026 18:31:01 GMT",
  :artifacts
  [{:etag "W/\"c12d7ad3d6f9561cd9547d9cb2d7e88e\"",
    :last-modified "Tue, 30 Dec 2025 18:45:22 GMT",
@@ -750,13 +750,14 @@
     "0.0.10"
     "0.0.9"],
    :description "RRB-Trees for Clojure(Script) -- see Bagwell & Rompf"}
-  {:etag "W/\"603884ac958772a5e1bd562bbe4d07ab\"",
-   :last-modified "Tue, 20 Oct 2026 19:04:15 GMT",
+  {:etag "W/\"4f67c2291925045a9681e54c654c6ec3\"",
+   :last-modified "Mon, 21 Dec 2026 17:38:59 GMT",
    :artifact-id "core.specs.alpha",
    :group-id "org.clojure",
    :origin :maven-central,
    :versions
-   ["0.6.148-alpha12"
+   ["0.6.152"
+    "0.6.148-alpha12"
     "0.6.143-alpha11"
     "0.6.133-alpha10"
     "0.6.127-alpha9"
@@ -1721,13 +1722,15 @@
     "0.0.8"
     "0.0.5"
     "0.0.1"]}
-  {:etag "W/\"6ccb3fd45c4a2238d6079c26387fe53b\"",
-   :last-modified "Mon, 19 Oct 2026 18:23:09 GMT",
+  {:etag "W/\"a3e38aac554d58e8f9c5c311388d617b\"",
+   :last-modified "Tue, 22 Dec 2026 18:28:47 GMT",
    :artifact-id "pom.contrib",
    :group-id "org.clojure",
    :origin :maven-central,
    :versions
-   ["1.4.5"
+   ["1.4.7"
+    "1.4.6"
+    "1.4.5"
     "1.4.4"
     "1.4.3"
     "1.4.2"
@@ -1737,6 +1740,7 @@
     "1.2.0"
     "1.1.0"
     "1.0.0"
+    "0.6.258"
     "0.3.0"
     "0.2.2"
     "0.2.1"
@@ -1784,13 +1788,17 @@
     "0.0.1"],
    :description
    "Top-level parent POM enabling Sonatype OSS / central deployment for org.clojure artifacts from build.clojure.org."}
-  {:etag "W/\"597851382ae6e9a8e22aef447394b02c\"",
-   :last-modified "Fri, 02 Jan 2026 01:09:20 GMT",
+  {:etag "W/\"c1968bbed50b8cf3eab049085291eb8a\"",
+   :last-modified "Tue, 22 Dec 2026 15:15:12 GMT",
    :artifact-id "spec.alpha",
    :group-id "org.clojure",
    :origin :maven-central,
    :versions
-   ["0.6.249"
+   ["0.6.267"
+    "0.6.263"
+    "0.6.258"
+    "0.6.254"
+    "0.6.249"
     "0.5.238"
     "0.4.233"
     "0.3.218"
@@ -2032,8 +2040,8 @@
     "0.2.0"
     "0.1.0"],
    :description "Command-line processing tools for Clojure."}
-  {:etag "W/\"62d21969a3742871005b2a808a94359c\"",
-   :last-modified "Thu, 03 Dec 2026 16:22:47 GMT",
+  {:etag "W/\"2069c234ff018fd60a57cad48993936e\"",
+   :last-modified "Mon, 21 Dec 2026 22:57:06 GMT",
    :artifact-id "tools.deps",
    :group-id "org.clojure",
    :origin :maven-central,
@@ -2109,6 +2117,7 @@
     "0.16.1273"
     "0.16.1264"
     "0.16.1260"
+    "0.6.258"
     "0.1.4"],
    :description
    "Clojure dependencies as data and classpath generation tools."}
@@ -2321,12 +2330,12 @@
     "0.9.17"
     "0.9.10"],
    :description "Dependency programs for use via the Clojure CLI."}
-  {:etag "W/\"ff77118bc1e515ad0d5ef84c1a5b4d17\"",
-   :last-modified "Fri, 14 Aug 2026 15:47:07 GMT",
+  {:etag "W/\"9074f6c3e0de7f27c62093e3d41b42b2\"",
+   :last-modified "Sun, 13 Dec 2026 16:11:30 GMT",
    :artifact-id "tools.deps.config",
    :group-id "org.clojure",
    :origin :maven-central,
-   :versions ["0.1.5" "0.1.4" "0.1.3"]}
+   :versions ["0.1.6" "0.1.5" "0.1.4" "0.1.3"]}
   {:etag "W/\"c5ce46e52daf31dc6648b8d3978c69a1\"",
    :last-modified "Fri, 14 Aug 2026 16:18:51 GMT",
    :artifact-id "tools.deps.config.edit",
