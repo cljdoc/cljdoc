@@ -74,8 +74,7 @@
                :main-sidebar-contents sidebar-contents
                :vars-sidebar-contents
                (when-let [headings (not-empty (toc/extract-headings doc-html))]
-                 [(layout/sidebar-title "On This Page")
-                  (toc/toc-list headings)])
+                 [(toc/toc-list headings)])
                :content (articles/doc-page
                          {:doc-scm-url (scm/branch-url (docset/scm-info docset)
                                                        (-> doc-p :attrs :cljdoc.doc/source-file))

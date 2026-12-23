@@ -2,7 +2,7 @@
   "Scroll-position synchronisation between a main content area and a
   secondary navigation sidebar.
   Shared by namespace pages (API defs, see client.namespace-scroll) and
-  article pages (TOC, see cljdoc.client.article-toc).
+  article pages (TOC, see cljdoc.client.article-toc-scroll).
   The provided content blocks and nav items must be index-aligned: the nav
   item at index i corresponds to the content block at index i."
   (:require [cljdoc.client.dom :as dom]))

@@ -1,6 +1,6 @@
 (ns cljdoc.render.doc-toc
   "Extract and render a table of contents sidebar for article pages."
-  (:require [clojure.string :as string])
+  (:require [clojure.string :as str])
   (:import [org.jsoup Jsoup]
            [org.jsoup.nodes Element]))
 
@@ -18,11 +18,11 @@
                       (keep (fn [^Element el]
                               (when-let [^Element anchor (.selectFirst el "a")]
                                 (let [id (let [anchor-id (.attr anchor "id")]
-                                           (if (string/blank? anchor-id)
+                                           (if (str/blank? anchor-id)
                                              (.attr el "id")
                                              anchor-id))
                                       txt (.text anchor)]
-                                  (when-not (or (string/blank? id)
+                                  (when-not (or (str/blank? id)
                                                 (empty? txt))
                                     {:level (heading-level el)
                                      :text  txt
