@@ -7,7 +7,7 @@
 
 (defn- init-scroll-indicator []
   (let [def-detail-scroll-view (dom/query ".js--main-scroll-view")
-        def-nav-scroll-view (dom/query ".js--namespace-contents-scroll-view")]
+        def-nav-scroll-view (dom/query ".js--secondary-sidebar")]
     (scroll-indicator/init
      {:content-scroll-view def-detail-scroll-view
       :nav-scroll-view def-nav-scroll-view

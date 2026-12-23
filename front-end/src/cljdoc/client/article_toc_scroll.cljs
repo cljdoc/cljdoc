@@ -27,7 +27,7 @@
             (.-parentElement target)))))))
 
 (defn- init-scroll-indicator []
-  (let [toc-scroll-view (dom/query ".js--namespace-contents-scroll-view")]
+  (let [toc-scroll-view (dom/query ".js--secondary-sidebar")]
     (when toc-scroll-view
       (let [pairs (keep (fn [toc-item]
                           (when-let [heading (heading-el-for-anchor (dom/query "a" toc-item))]
