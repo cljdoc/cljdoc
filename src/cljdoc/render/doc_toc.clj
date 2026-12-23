@@ -17,10 +17,8 @@
         headings (->> (.select doc "h2, h3")
                       (keep (fn [^Element el]
                               (when-let [^Element anchor (.selectFirst el "a")]
-                                (let [anchor-id (.attr anchor "id")
-                                      id (if (str/blank? anchor-id)
-                                           (.attr el "id")
-                                           anchor-id)
+                                (let [id (or (not-empty (.attr anchor "id")) ; Flexmark
+                                             (.attr el "id")) ; Asciidoc
                                       txt (.text anchor)]
                                   (when-not (or (str/blank? id)
                                                 (str/blank? txt))
