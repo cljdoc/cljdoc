@@ -5,6 +5,7 @@
             [cljdoc.platforms :as platf]
             [cljdoc.render.api :as api]
             [cljdoc.render.articles :as articles]
+            [cljdoc.render.doc-toc :as toc]
             [cljdoc.render.layout :as layout]
             [cljdoc.render.rich-text :as rich-text]
             [cljdoc.render.sidebar :as sidebar]
@@ -59,25 +60,30 @@
                         (-> docset :version :doc first :attrs :slug))
         prev-page (first articles-block)
         next-page (last articles-block)]
-    ;; If we can find an article for the provided `doc-slug-path` render that article,
+    ;; If we can find an article for the provided `doc-slug-path` render that article
     ;; if there's no article then the page should display a list of all child-pages
     (->> (if doc-type
-           (layout/layout
-            {:top-bar top-bar-component
-             :main-sidebar-contents sidebar-contents
-             :content (articles/doc-page
-                       {:doc-scm-url (scm/branch-url (docset/scm-info docset)
-                                                     (-> doc-p :attrs :cljdoc.doc/source-file))
-                        :contributors (-> doc-p :attrs :cljdoc.doc/contributors)
-                        :doc-type (name doc-type)
-                        :doc-html (fixref/fix (rich-text/render-text [doc-type contents])
-                                              {:version-entity version-entity
-                                               :scm-file-path (-> doc-p :attrs :cljdoc.doc/source-file)
-                                               :scm (docset/articles-scm-info docset)
-                                               :uri-map (fixref/uri-mapping version-entity (doctree/flatten* doc-tree))})
-                        :version-entity version-entity
-                        :prev-page prev-page
-                        :next-page next-page})})
+           (let [doc-html
+                 (fixref/fix (rich-text/render-text [doc-type contents])
+                             {:version-entity version-entity
+                              :scm-file-path (-> doc-p :attrs :cljdoc.doc/source-file)
+                              :scm (docset/articles-scm-info docset)
+                              :uri-map (fixref/uri-mapping version-entity (doctree/flatten* doc-tree))})]
+             (layout/layout
+              {:top-bar top-bar-component
+               :main-sidebar-contents sidebar-contents
+               :secondary-sidebar-contents
+               (when-let [headings (not-empty (toc/extract-headings doc-html))]
+                 [(toc/toc-list headings)])
+               :content (articles/doc-page
+                         {:doc-scm-url (scm/branch-url (docset/scm-info docset)
+                                                       (-> doc-p :attrs :cljdoc.doc/source-file))
+                          :contributors (-> doc-p :attrs :cljdoc.doc/contributors)
+                          :doc-type (name doc-type)
+                          :doc-html doc-html
+                          :version-entity version-entity
+                          :prev-page prev-page
+                          :next-page next-page})}))
            (layout/layout
             {:top-bar top-bar-component
              :main-sidebar-contents sidebar-contents
@@ -127,9 +133,9 @@
            (layout/layout
             {:top-bar top-bar-component
              :main-sidebar-contents (sidebar/sidebar-contents route-params docset last-build)
-             :vars-sidebar-contents (when (seq ns-defs)
-                                      [(api/platforms-supported-note platf-stats)
-                                       (api/definitions-list ns-defs {:indicate-platforms-other-than dominant-platf})])
+             :secondary-sidebar-contents (when (seq ns-defs)
+                                           [(api/platforms-supported-note platf-stats)
+                                            (api/definitions-list ns-defs {:indicate-platforms-other-than dominant-platf})])
              :content (api/namespace-page {:ns-entity ns-emap
                                            :ns-data ns-data
                                            :defs ns-defs
