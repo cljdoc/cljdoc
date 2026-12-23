@@ -9,9 +9,9 @@
 
 (defn extract-headings
   "Parse rendered HTML and return a seq of heading maps for h2 and h3 elements.
-  Text and id are taken from the heading's first <a> child (Flexmark output);
-  when that anchor has no id (Asciidoc output), the heading's own id is used
-  instead. Each map has :level (2 or 3), :text, and :id."
+  Text and id are taken from the heading's first <a> child (Flexmark output), or
+  heading's own id when that anchor has no id (Asciidoc output). Each map has
+  :level (2 or 3), :text, and :id."
   [^String html-str]
   (let [doc (Jsoup/parseBodyFragment html-str)
         headings (->> (.select doc "h2, h3")
