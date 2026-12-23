@@ -269,7 +269,7 @@
 (def r-sidebar-container
   :nav.js--main-sidebar.w5.pa3.pa4-ns.br.b--black-10.db-ns.dn.overflow-y-scroll.border-box.flex-shrink-0)
 
-(def r-api-sidebar-container
+(def r-secondary-sidebar-container
   :div.js--secondary-sidebar.w5.pa3.pa4-ns.br.b--black-10.db-ns.dn.overflow-y-scroll.flex-shrink-0)
 
 (def r-content-container
@@ -304,7 +304,7 @@
 (defn layout
   [{:keys [top-bar
            main-sidebar-contents
-           vars-sidebar-contents
+           secondary-sidebar-contents
            content]}]
   [r-main-container
    [r-top-bar-container
@@ -317,8 +317,8 @@
     ;; https://stackoverflow.com/q/44948158/#comment76873071_44948158
     {:style {:min-height 0}}
     (into [r-sidebar-container] main-sidebar-contents)
-    (when (seq vars-sidebar-contents)
-      (into [r-api-sidebar-container] vars-sidebar-contents))
+    (when (seq secondary-sidebar-contents)
+      (into [r-secondary-sidebar-container] secondary-sidebar-contents))
     ;; (when doc-html doc-nav)
     [r-content-container content]
     (meta-info-dialog)]])

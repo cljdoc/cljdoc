@@ -72,7 +72,7 @@
              (layout/layout
               {:top-bar top-bar-component
                :main-sidebar-contents sidebar-contents
-               :vars-sidebar-contents
+               :secondary-sidebar-contents
                (when-let [headings (not-empty (toc/extract-headings doc-html))]
                  [(toc/toc-list headings)])
                :content (articles/doc-page
@@ -133,9 +133,9 @@
            (layout/layout
             {:top-bar top-bar-component
              :main-sidebar-contents (sidebar/sidebar-contents route-params docset last-build)
-             :vars-sidebar-contents (when (seq ns-defs)
-                                      [(api/platforms-supported-note platf-stats)
-                                       (api/definitions-list ns-defs {:indicate-platforms-other-than dominant-platf})])
+             :secondary-sidebar-contents (when (seq ns-defs)
+                                           [(api/platforms-supported-note platf-stats)
+                                            (api/definitions-list ns-defs {:indicate-platforms-other-than dominant-platf})])
              :content (api/namespace-page {:ns-entity ns-emap
                                            :ns-data ns-data
                                            :defs ns-defs
