@@ -17,13 +17,13 @@
         headings (->> (.select doc "h2, h3")
                       (keep (fn [^Element el]
                               (when-let [^Element anchor (.selectFirst el "a")]
-                                (let [id (let [anchor-id (.attr anchor "id")]
-                                           (if (str/blank? anchor-id)
-                                             (.attr el "id")
-                                             anchor-id))
+                                (let [anchor-id (.attr anchor "id")
+                                      id (if (str/blank? anchor-id)
+                                           (.attr el "id")
+                                           anchor-id)
                                       txt (.text anchor)]
                                   (when-not (or (str/blank? id)
-                                                (empty? txt))
+                                                (str/blank? txt))
                                     {:level (heading-level el)
                                      :text  txt
                                      :id    id})))))
