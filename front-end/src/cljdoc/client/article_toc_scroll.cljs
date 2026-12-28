@@ -8,29 +8,34 @@
             [cljdoc.client.page :as page]
             [cljdoc.client.scroll-indicator :as scroll-indicator]))
 
+(def ^:private target-headings #{"H2" "H3"})
+
 (defn- heading-el-for-anchor
   "Return the h2/h3 element targeted by TOC anchor `el`, or nil.
   The href fragment points at an id which sits either on the heading itself
-  (Asciidoc output) or on a first <a> child of the heading (flexmark Markdown
-  output)."
+  (Asciidoc output) or on a first <a> child of the heading (Flexmark output)."
   [el]
   (let [href (.getAttribute el "href")]
     (when (and href (.startsWith href "#"))
       (when-let [target (.getElementById js/document (subs href 1))]
-        (let [heading-tags #{"H2" "H3"}]
-          (cond
-            (contains? heading-tags (.-tagName target))
-            target
+        (cond
+            ;; Asciidoc output
+            (contains? target-headings (.-tagName target))
+            (.-parentElement target)
 
+            ;; Flexmark output
             (and (= "A" (.-tagName target))
-                 (contains? heading-tags (.-tagName (.-parentElement target))))
-            (.-parentElement target)))))))
+                 (contains? target-headings (.-tagName (.-parentElement target))))
+            ;; TODO: Flexmark outputs flat HTML with no grouping of sections of
+            ;; content along with their corresponding heading.
+            (.-parentElement target))))))
 
 (defn- init-scroll-indicator []
   (let [toc-scroll-view (dom/query ".js--secondary-sidebar")]
     (when toc-scroll-view
       (let [pairs (keep (fn [toc-item]
-                          (when-let [heading (heading-el-for-anchor (dom/query "a" toc-item))]
+                          (when-let [heading
+                                     (heading-el-for-anchor (dom/query "a" toc-item))]
                             {:heading heading
                              :toc-item toc-item}))
                         (dom/query-all ".toc-item" toc-scroll-view))]
