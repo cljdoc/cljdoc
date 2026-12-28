@@ -2,10 +2,21 @@
   "Extract and render a table of contents sidebar for article pages."
   (:require [clojure.string :as str])
   (:import [org.jsoup Jsoup]
-           [org.jsoup.nodes Element]))
+           [org.jsoup.nodes TextNode Element]))
 
-(defn- heading-level [^org.jsoup.nodes.Element el]
+(defn- heading-level [^Element el]
   (Integer/parseInt (subs (.tagName el) 1)))
+
+(defn- children [^Element el]
+  (.childNodes el))
+
+(defn deep-extract-text
+  [^Element node]
+  (->> node
+       (tree-seq children children)
+       (filter #(instance? TextNode %))
+       (map (fn [^TextNode e] (.text e)))
+       (str/join)))
 
 (defn extract-headings
   "Parse rendered HTML and return a seq of heading maps for h2 and h3 elements.
@@ -19,7 +30,7 @@
                               (when-let [^Element anchor (.selectFirst el "a")]
                                 (let [id (or (not-empty (.attr anchor "id")) ; Flexmark
                                              (.attr el "id")) ; Asciidoc
-                                      txt (.text anchor)]
+                                      txt (deep-extract-text el)]
                                   (when-not (or (str/blank? id)
                                                 (str/blank? txt))
                                     {:level (heading-level el)
