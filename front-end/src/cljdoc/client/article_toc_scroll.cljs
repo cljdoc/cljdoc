@@ -19,16 +19,16 @@
     (when (and href (.startsWith href "#"))
       (when-let [target (.getElementById js/document (subs href 1))]
         (cond
-            ;; Asciidoc output
-            (contains? target-headings (.-tagName target))
-            (.-parentElement target)
+          ;; Asciidoc output
+          (contains? target-headings (.-tagName target))
+          (.-parentElement target)
 
-            ;; Flexmark output
-            (and (= "A" (.-tagName target))
-                 (contains? target-headings (.-tagName (.-parentElement target))))
-            ;; TODO: Flexmark outputs flat HTML with no grouping of sections of
-            ;; content along with their corresponding heading.
-            (.-parentElement target))))))
+          ;; Flexmark output
+          (and (= "A" (.-tagName target))
+               (contains? target-headings (.-tagName (.-parentElement target))))
+          ;; TODO: Flexmark outputs flat HTML with no grouping of sections of
+          ;; content along with their corresponding heading.
+          (.-parentElement target))))))
 
 (defn- init-scroll-indicator []
   (let [toc-scroll-view (dom/query ".js--secondary-sidebar")]
