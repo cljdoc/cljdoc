@@ -1,0 +1,7 @@
+{:linters {:babashka.process/legacy-syntax {:level :warning}
+           :babashka.process/misplaced-argument {:level :error}}
+ :hooks {:analyze-call {babashka.process/process babashka.process/check-args
+                        babashka.process/shell babashka.process/check-args
+                        babashka.process/sh babashka.process/check-args
+                        babashka.process/pb babashka.process/check-args
+                        babashka.process/exec babashka.process/check-args}}}
