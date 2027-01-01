@@ -1,5 +1,5 @@
 {:etag nil,
- :last-modified "Tue, 22 Dec 2026 18:31:01 GMT",
+ :last-modified "Thu, 31 Dec 2026 00:10:28 GMT",
  :artifacts
  [{:etag "W/\"c12d7ad3d6f9561cd9547d9cb2d7e88e\"",
    :last-modified "Tue, 30 Dec 2025 18:45:22 GMT",
@@ -1722,13 +1722,14 @@
     "0.0.8"
     "0.0.5"
     "0.0.1"]}
-  {:etag "W/\"a3e38aac554d58e8f9c5c311388d617b\"",
-   :last-modified "Tue, 22 Dec 2026 18:28:47 GMT",
+  {:etag "W/\"d51df10b0e427e4e4e2362b1b3d3965b\"",
+   :last-modified "Tue, 22 Dec 2026 21:24:14 GMT",
    :artifact-id "pom.contrib",
    :group-id "org.clojure",
    :origin :maven-central,
    :versions
-   ["1.4.7"
+   ["1.4.8"
+    "1.4.7"
     "1.4.6"
     "1.4.5"
     "1.4.4"
@@ -2040,13 +2041,15 @@
     "0.2.0"
     "0.1.0"],
    :description "Command-line processing tools for Clojure."}
-  {:etag "W/\"2069c234ff018fd60a57cad48993936e\"",
-   :last-modified "Mon, 21 Dec 2026 22:57:06 GMT",
+  {:etag "W/\"28b7f73d7b4f0fee6dde86b70d6b541d\"",
+   :last-modified "Wed, 30 Dec 2026 23:42:38 GMT",
    :artifact-id "tools.deps",
    :group-id "org.clojure",
    :origin :maven-central,
    :versions
-   ["0.33.1655"
+   ["0.33.1674"
+    "0.33.1664"
+    "0.33.1655"
     "0.32.1650"
     "0.31.1646"
     "0.31.1642"
@@ -2290,13 +2293,14 @@
     "0.1.35"
     "0.1.29"
     "0.1.14"]}
-  {:etag "W/\"4721425c4465590b7980823210128aed\"",
-   :last-modified "Thu, 03 Dec 2026 16:44:02 GMT",
+  {:etag "W/\"07dfe868dce67d0e1a172d8b84e31368\"",
+   :last-modified "Wed, 30 Dec 2026 23:56:44 GMT",
    :artifact-id "tools.deps.cli",
    :group-id "org.clojure",
    :origin :maven-central,
    :versions
-   ["0.33.172"
+   ["0.33.176"
+    "0.33.172"
     "0.32.167"
     "0.31.162"
     "0.31.158"
@@ -2380,12 +2384,12 @@
     "0.2.23"
     "0.1.14"],
    :description "Dependency graphs for Clojure deps.edn projects."}
-  {:etag "W/\"63f20cf61839c1f949c440c9e3e1de83\"",
-   :last-modified "Wed, 02 Sep 2026 19:31:24 GMT",
+  {:etag "W/\"a87791f3fe71bf70e40eec35497eba46\"",
+   :last-modified "Wed, 30 Dec 2026 20:43:39 GMT",
    :artifact-id "tools.deps.maven-s3-transporter",
    :group-id "org.clojure",
    :origin :maven-central,
-   :versions ["0.1.13" "0.1.4" "0.1.3"],
+   :versions ["0.2.34" "0.2.29" "0.2.23" "0.1.13" "0.1.4" "0.1.3"],
    :description "Maven transporter impl for s3 repositories."}
   {:etag "W/\"2aeef11fdb8c64b2e7fb08b04d14c0f9\"",
    :last-modified "Sat, 09 Aug 2014 20:41:49 GMT",
