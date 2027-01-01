@@ -9,7 +9,7 @@
         org.babashka/esbuild {:mvn/version "0.1.1"}
         ;; reference as a git dep so that esbuild can easily find squint assets on the file system (as opposed to in a jar file)
         io.github.squint-cljs/squint {:git/tag "v0.16.220" :git/sha "9438a39"}
-        com.github.liquidz/antq {:git/sha "1a9cdf512ab756b79b8a97d9a8d18d3c79de944b"}}
+        com.github.liquidz/antq {:git/sha "943ef05fb77cd269bc7c39fedea8c0af08277c0f"}}
  :pods {org.babashka/fswatcher {:version "0.0.7"}}
  :tasks
  {;; setup
