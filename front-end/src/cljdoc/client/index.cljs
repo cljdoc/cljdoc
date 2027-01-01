@@ -2,6 +2,7 @@
   "Entry point for cljdoc front-end support.
   Various initializers are called; they decide if they need to be invoked."
   (:require ["./hljs-merge-plugin" :refer [mergeHTMLPlugin]]
+            [cljdoc.client.article-toc-scroll :as article-toc-scroll]
             [cljdoc.client.docstring-toggler :as docstring-toggler]
             [cljdoc.client.hljs-copy-button-plugin :refer [copyButtonPlugin]]
             [cljdoc.client.lib-search :as lib-search]
@@ -18,6 +19,7 @@
 (versions-form/init)
 (docstring-toggler/init)
 (namespace-scroll/init)
+(article-toc-scroll/init)
 (mobile/init)
 (project-doc/init)
 (recent-doc-links/init)

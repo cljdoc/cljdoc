@@ -892,11 +892,13 @@ table.frame-sides > colgroup + * > :first-child > * {
  * Scroll Indicator
  */
 
-.def-item.scroll-indicator {
+.def-item.scroll-indicator,
+.toc-item.scroll-indicator {
   position: relative;
 }
 
-.def-item.scroll-indicator::before {
+.def-item.scroll-indicator::before,
+.toc-item.scroll-indicator::before {
   border-left: 2px solid rgb(53, 126, 221);
   content: " ";
   position: absolute;

@@ -11,5 +11,8 @@
 (defn is-namespace-offline []
   (boolean (dom/query ".ns-offline-page")))
 
+(defn is-article []
+  (boolean (dom/query ".cljdoc-article")))
+
 (defn is-project-doc []
   (lib/coords-from-current-loc))
